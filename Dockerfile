@@ -1,5 +1,5 @@
 # A real create-adonisjs app (slim starter kit, no database): the scaffolder runs at build time.
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 RUN apk add --no-cache git
 WORKDIR /work
 RUN npm create adonisjs@3.4.0 app -- --kit=github:adonisjs/slim-starter-kit --pkg=npm --skip-migrations </dev/null
