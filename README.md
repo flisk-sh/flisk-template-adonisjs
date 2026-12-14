@@ -4,7 +4,7 @@
 
 **Notes:** scaffolder runs at build time; `HOST=0.0.0.0`, port from `PORT`
 
-Flisk bring-your-own template. The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk/blob/main/docs/byo.md).
+Flisk bring-your-own template. The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/byo.md).
 
 ## Check it
 
