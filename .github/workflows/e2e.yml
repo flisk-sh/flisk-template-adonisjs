@@ -10,12 +10,12 @@ concurrency:
   cancel-in-progress: true
 env:
   # The e2e script and the workflow it came from must move together.
-  FLISK_REF: 29956b8c9308f666cecdde88f2cfbf475044f965
+  FLISK_REF: 3207ef852d1677e68cf734e26c4f090a69202d81
   FLISK_VERSION: latest
 jobs:
   e2e:
     name: e2e (flisk up)
-    # Local copy of flisk-sh/flisk's byo-template-e2e workflow: a job that calls a reusable
+    # Local copy of flisk-sh/flisk-cli's byo-template-e2e workflow: a job that calls a reusable
     # workflow cannot set timeout-minutes or a step timeout, so a hung flisk up held a runner.
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -29,7 +29,7 @@ jobs:
       - name: Check out the e2e script
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          repository: flisk-sh/flisk
+          repository: flisk-sh/flisk-cli
           ref: ${{ env.FLISK_REF }}
           path: flisk
           sparse-checkout: scripts/e2e
