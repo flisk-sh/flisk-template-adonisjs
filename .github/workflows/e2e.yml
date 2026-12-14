@@ -58,7 +58,7 @@ jobs:
           EXPECTED=$(node -p 'JSON.parse(process.argv[1])["dist.integrity"]' "$META")
           mkdir -p "$HOME/.local/bin" "$RUNNER_TEMP/flisk-pkg"
           TARBALL="$RUNNER_TEMP/flisk-pkg/flisk.tgz"
-          curl --fail --location --silent --show-error --retry 3 "$TARBALL_URL" --output "$TARBALL"
+          curl --proto '=https' --proto-redir '=https' --fail --location --silent --show-error --retry 3 "$TARBALL_URL" --output "$TARBALL"
           ACTUAL="sha512-$(openssl dgst -sha512 -binary "$TARBALL" | openssl base64 -A)"
           if [ "$ACTUAL" != "$EXPECTED" ]; then
             echo "::error::Tarball integrity $ACTUAL does not match the registry's $EXPECTED"
