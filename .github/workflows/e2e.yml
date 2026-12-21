@@ -14,7 +14,7 @@ env:
   FLISK_VERSION: latest
 jobs:
   e2e:
-    name: e2e (flisk up)
+    name: e2e / e2e (flisk up)
     # Local copy of flisk-sh/flisk-cli's byo-template-e2e workflow: a job that calls a reusable
     # workflow cannot set timeout-minutes or a step timeout, so a hung flisk up held a runner.
     runs-on: ubuntu-26.04
