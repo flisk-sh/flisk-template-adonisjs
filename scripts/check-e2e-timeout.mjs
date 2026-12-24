@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const workflow = readFileSync(new URL('../.github/workflows/e2e.yml', import.meta.url), 'utf8');
+const workflow = readFileSync(new URL('../.github/workflows/byo-template-e2e.yml', import.meta.url), 'utf8');
 const job = /^  e2e:\n([\s\S]*)$/m.exec(workflow)?.[1] ?? '';
 const problems = [];
 
