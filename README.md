@@ -1,36 +1,63 @@
-# create-adonisjs
+# AdonisJS starter
 
-**Stack:** a real `create-adonisjs` app (slim starter kit, no database)
+[![Deploy to Flisk Ship](https://ship.flisk.si/button.svg)](https://ship.flisk.si/?repo=flisk-sh/flisk-template-adonisjs)
 
-**Notes:** scaffolder runs at build time; `HOST=0.0.0.0`, port from `PORT`
+A small AdonisJS app that works: an API, one page that uses it and a test. AdonisJS 7, TypeScript, no database.
 
-Flisk bring-your-own template. The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/byo.md).
+## Start your own
+
+Press **Use this template** on GitHub, or copy the files without the history:
+
+```bash
+npx degit flisk-sh/flisk-template-adonisjs my-app
+cd my-app
+npm install
+npm run dev
+```
+
+Open http://localhost:3333. You need Node.js 24 or newer.
+
+The app starts without a `.env` file. Before you use cookies or encryption, set `APP_KEY` (make one with `node ace generate:key --show`): without it every restart makes a new key.
+
+## Where things are
+
+| File | What it is |
+| --- | --- |
+| `start/routes.ts` | the addresses |
+| `app/controllers/todos_controller.ts` | the API |
+| `app/services/todos.ts` | the data, kept in memory: put your database here |
+| `resources/home.html` | the page |
+| `test/app.test.mjs` | starts the built app and uses it over HTTP |
 
 ## Check it
 
-CI runs two checks on every pull request: `verify` builds the image, runs it with `PORT=4000` and expects HTTP 200 on `/`;
-`e2e` registers it in a throwaway Flisk project, runs `flisk up`, and expects HTTP 200 through Traefik. The `e2e` job stops after
-10 minutes and its `flisk up` step after 5, then prints `flisk status` and uploads the evidence before failing. To build it yourself:
-
 ```bash
-docker build -t template . && docker run --rm -e PORT=4000 -p 4000:4000 template
+npm run lint && npm run typecheck && npm run build && npm test
 ```
 
-The Dockerfile pins the scaffolder at `npm create adonisjs@3.4.0`. To bump it, check the current release with `npm view create-adonisjs version`, update that one version and run the build above. CI rejects any `@latest` in the Dockerfile.
+## Deploy it
+
+Press **Deploy to Flisk Ship** above, or paste your repository's name at [ship.flisk.si](https://ship.flisk.si). Ship runs `npm ci`, `npm run build` and `npm start`, and gives you a public address.
+
+Any host that runs a Node app works the same way: `npm run build`, then `npm start` with `PORT` set. There is a [`Dockerfile`](Dockerfile) too.
 
 ## Use it in a Flisk project
 
-This repo already includes a [`service.json`](service.json) that registers the resource as `adonis-app`, so Flisk picks it up automatically when this folder is inside a Flisk project.
+[Flisk](https://github.com/flisk-sh/flisk-cli) runs several services together on your computer. This repo already includes a [`service.json`](service.json) that registers the resource as `adonis-app`, so Flisk picks it up when this folder is inside a Flisk project.
 
 ```bash
 # from the folder that contains this template
 flisk up
 ```
 
-To add a second copy of this template in the same Flisk project, register it under a different resource name:
+To add a second copy to the same project, give it another resource name, unique across Flisk projects that share one Docker daemon:
 
 ```bash
 flisk resource adonis-app-copy --type bring-your-own --stack shop --dockerfile ./Dockerfile --yes
 ```
 
-Use a resource name that is unique across Flisk projects sharing one Docker daemon.
+After `flisk up`, open the URL printed by `flisk status` (for a web UI like this one it is the host-root URL, not `/api/adonis-app`). The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/byo.md).
+
+## Where it comes from
+
+Started from the AdonisJS 6 slim kit, moved to AdonisJS 7 and kept here as ordinary code, so you can read, change and deploy it. It is not an official release of that project.

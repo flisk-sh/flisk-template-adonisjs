@@ -9,9 +9,9 @@
   "webUi": true,
   "template": {
     "id": "adonisjs",
-    "label": "AdonisJS (create-adonisjs)",
+    "label": "AdonisJS",
     "upstream": "npm create adonisjs@latest",
-    "description": "A real create-adonisjs app (slim starter kit, no database)",
-    "notes": "Scaffolder runs at build time; HOST=0.0.0.0 and the port from PORT."
+    "description": "A working AdonisJS 7 app: an API, a page and a test, no database",
+    "notes": "The app's code is in this repository; the image installs from the lockfile and runs the production build. It reads PORT and listens on 0.0.0.0."
   }
 }
