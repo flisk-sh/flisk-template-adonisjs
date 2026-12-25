@@ -16,3 +16,7 @@ updates:
       npm:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # @adonisjs/assembler 8 allows only TypeScript 5 or 6, so npm ci fails. Remove this when it can.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
